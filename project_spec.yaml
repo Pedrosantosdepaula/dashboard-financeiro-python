@@ -1,0 +1,200 @@
+project:
+  name: analise_financeira_dashboard
+  version: 1.0.0
+  objective: >
+    Criar um sistema em Python para ler planilhas Excel de fluxo de caixa
+    e vendas, calcular métricas financeiras e comerciais, e exibir um
+    dashboard visual com gráficos para análise mensal.
+
+business_context:
+  model: venda_individual
+  target_clients:
+    - pequenos_comercios
+    - lojas
+    - restaurantes
+    - clinicas
+    - prestadores_de_servico
+  usage_frequency: mensal
+  main_value: >
+    Permitir que o empreendedor envie uma planilha do mês e visualize
+    rapidamente indicadores do negócio, como entradas, saídas, saldo,
+    produtos mais vendidos e gráficos de desempenho.
+
+technology_stack:
+  language: python
+  framework: streamlit
+  libraries:
+    - pandas
+    - plotly
+    - openpyxl
+
+input_data:
+  file_types:
+    - xlsx
+  upload_mode: manual
+  spreadsheet_model:
+    required_columns:
+      - data
+      - produto
+      - tipo
+      - valor
+      - quantidade
+      - categoria
+    column_rules:
+      data: "data da movimentacao"
+      produto: "nome do produto ou descricao da movimentacao"
+      tipo: "entrada ou saida"
+      valor: "valor numerico da movimentacao"
+      quantidade: "quantidade vendida ou registrada"
+      categoria: "classificacao da movimentacao"
+    examples:
+      - data: "2026-03-01"
+        produto: "Camisa Polo"
+        tipo: "entrada"
+        valor: 120.00
+        quantidade: 2
+        categoria: "roupas"
+      - data: "2026-03-02"
+        produto: "Conta de Energia"
+        tipo: "saida"
+        valor: 300.00
+        quantidade: 1
+        categoria: "despesas"
+
+features:
+  - upload_de_planilha_excel
+  - validacao_das_colunas_obrigatorias
+  - tratamento_basico_dos_dados
+  - calculo_de_metricas_financeiras
+  - calculo_de_metricas_de_vendas
+  - dashboard_visual
+  - filtros_por_periodo
+  - filtros_por_produto
+  - filtros_por_categoria
+
+metrics:
+  financial:
+    - total_entradas
+    - total_saidas
+    - saldo_total
+  sales:
+    - produto_mais_vendido
+    - produto_menos_vendido
+    - quantidade_total_por_produto
+    - faturamento_por_produto
+  management:
+    - ticket_medio
+    - faturamento_por_categoria
+
+dashboard:
+  layout:
+    top_cards:
+      - total_entradas
+      - total_saidas
+      - saldo_total
+      - produto_mais_vendido
+    charts:
+      - receitas_vs_despesas
+      - vendas_por_produto
+      - faturamento_por_categoria
+      - evolucao_financeira_no_tempo
+    tables:
+      - resumo_por_produto
+      - resumo_por_categoria
+
+charts:
+  receitas_vs_despesas:
+    type: bar
+    description: "Comparar total de entradas e total de saídas"
+  vendas_por_produto:
+    type: bar
+    description: "Mostrar quantidade vendida ou faturamento por produto"
+  faturamento_por_categoria:
+    type: pie
+    description: "Mostrar distribuicao de faturamento por categoria"
+  evolucao_financeira_no_tempo:
+    type: line
+    description: "Mostrar variacao de entradas, saidas ou saldo ao longo do tempo"
+
+rules:
+  tipo_values_allowed:
+    - entrada
+    - saida
+  treat_column_names_case_insensitive: true
+  remove_empty_rows: true
+  convert_valor_to_numeric: true
+  convert_quantidade_to_numeric: true
+  convert_data_to_datetime: true
+
+validation:
+  on_missing_columns:
+    action: show_error
+    message: >
+      A planilha enviada nao possui todas as colunas obrigatorias.
+      Verifique o modelo padrao.
+  on_invalid_tipo:
+    action: show_warning
+    message: >
+      Existem valores invalidos na coluna tipo. Utilize apenas
+      'entrada' ou 'saida'.
+
+project_structure:
+  root_files:
+    - app.py
+    - requirements.txt
+    - README.md
+    - project_spec.yaml
+  folders:
+    - dados
+    - utils
+  utils_files:
+    - utils/leitura.py
+    - utils/metricas.py
+    - utils/graficos.py
+    - utils/validacao.py
+
+file_responsibilities:
+  app.py: >
+    Arquivo principal da aplicacao Streamlit. Deve conter upload da planilha,
+    filtros, exibicao das metricas, tabelas e graficos.
+  utils/leitura.py: >
+    Responsavel por ler a planilha Excel e padronizar os dados.
+  utils/validacao.py: >
+    Responsavel por validar colunas obrigatorias, tipos permitidos e
+    consistencia basica dos dados.
+  utils/metricas.py: >
+    Responsavel por calcular indicadores financeiros e comerciais.
+  utils/graficos.py: >
+    Responsavel por gerar os graficos usando Plotly.
+
+requirements:
+  - streamlit
+  - pandas
+  - plotly
+  - openpyxl
+
+ui_requirements:
+  language: pt-BR
+  style: simples_limpo_profissional
+  must_have:
+    - titulo_principal
+    - descricao_curta_do_sistema
+    - upload_de_arquivo
+    - exibicao_de_cards
+    - exibicao_de_graficos
+    - exibicao_de_tabelas
+    - mensagens_de_erro_claras
+
+expected_flow:
+  - usuario_abre_o_sistema
+  - usuario_faz_upload_da_planilha
+  - sistema_valida_os_dados
+  - sistema_processa_os_dados
+  - sistema_calcula_as_metricas
+  - sistema_exibe_dashboard
+
+future_improvements:
+  - comparacao_entre_meses
+  - exportacao_de_relatorio_pdf
+  - suporte_a_multiplos_arquivos
+  - mapeamento_de_colunas_personalizado

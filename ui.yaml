@@ -1,0 +1,197 @@
+ui:
+  objective: >
+    Melhorar o visual do dashboard financeiro em Streamlit,
+    tornando a interface mais profissional, clara e fácil de entender
+    para usuários não técnicos.
+
+layout:
+  header:
+    title: "Dashboard de Análise Financeira"
+    subtitle: "Visualize rapidamente as métricas do seu negócio"
+    description: >
+      Envie sua planilha Excel e visualize automaticamente
+      indicadores financeiros e gráficos de desempenho.
+
+sidebar:
+  sections:
+    - name: "Upload da Planilha"
+      components:
+        - file_upload
+
+    - name: "Filtros"
+      components:
+        - filtro_periodo
+        - filtro_produto
+        - filtro_categoria
+
+    - name: "Como usar"
+      text: |
+        1. Envie a planilha Excel
+        2. Utilize os filtros
+        3. Analise os indicadores
+        4. Veja os gráficos e tabelas
+
+cards:
+  metrics:
+    - total_entradas
+    - total_saidas
+    - saldo_total
+    - produto_mais_vendido
+
+sections:
+  - name: "Resumo Financeiro"
+    components:
+      - grafico_receita_vs_despesa
+      - grafico_evolucao_tempo
+
+  - name: "Análise de Produtos"
+    components:
+      - grafico_vendas_por_produto
+      - tabela_resumo_produtos
+
+  - name: "Tabelas"
+    components:
+      - tabela_dados_filtrados
+      - preview_planilha
+
+charts:
+  receita_vs_despesa:
+    type: bar
+    title: "Receitas x Despesas"
+
+  vendas_por_produto:
+    type: bar
+    title: "Produtos Mais Vendidos"
+
+  evolucao_tempo:
+    type: line
+    title: "Evolução Financeira no Tempo"
+
+visual_style:
+  theme: clean_professional
+  colors:
+    entrada: green
+    saida: red
+    primary: blue
+
+  cards:
+    border_radius: true
+    shadow: true
+    padding: medium
+
+  spacing:
+    sections: large
+    components: medium
+
+ux:
+  language: pt-BR
+
+  messages:
+    upload_success: "Planilha carregada com sucesso."
+    upload_error: "Erro ao carregar a planilha."
+    missing_columns: "A planilha não possui todas as colunas necessárias."
+
+improvements_required:
+  - reorganizar layout da tela
+  - adicionar espaçamento entre seções
+  - melhorar hierarquia visual
+  - adicionar preview da planilha
+  - melhorar títulos e descriçõesui:
+  objective: >
+    Melhorar o visual do dashboard financeiro em Streamlit,
+    tornando a interface mais profissional, clara e fácil de entender
+    para usuários não técnicos.
+
+layout:
+  header:
+    title: "Dashboard de Análise Financeira"
+    subtitle: "Visualize rapidamente as métricas do seu negócio"
+    description: >
+      Envie sua planilha Excel e visualize automaticamente
+      indicadores financeiros e gráficos de desempenho.
+
+sidebar:
+  sections:
+    - name: "Upload da Planilha"
+      components:
+        - file_upload
+
+    - name: "Filtros"
+      components:
+        - filtro_periodo
+        - filtro_produto
+        - filtro_categoria
+
+    - name: "Como usar"
+      text: |
+        1. Envie a planilha Excel
+        2. Utilize os filtros
+        3. Analise os indicadores
+        4. Veja os gráficos e tabelas
+
+cards:
+  metrics:
+    - total_entradas
+    - total_saidas
+    - saldo_total
+    - produto_mais_vendido
+
+sections:
+  - name: "Resumo Financeiro"
+    components:
+      - grafico_receita_vs_despesa
+      - grafico_evolucao_tempo
+
+  - name: "Análise de Produtos"
+    components:
+      - grafico_vendas_por_produto
+      - tabela_resumo_produtos
+
+  - name: "Tabelas"
+    components:
+      - tabela_dados_filtrados
+      - preview_planilha
+
+charts:
+  receita_vs_despesa:
+    type: bar
+    title: "Receitas x Despesas"
+
+  vendas_por_produto:
+    type: bar
+    title: "Produtos Mais Vendidos"
+
+  evolucao_tempo:
+    type: line
+    title: "Evolução Financeira no Tempo"
+
+visual_style:
+  theme: clean_professional
+  colors:
+    entrada: green
+    saida: red
+    primary: blue
+
+  cards:
+    border_radius: true
+    shadow: true
+    padding: medium
+
+  spacing:
+    sections: large
+    components: medium
+
+ux:
+  language: pt-BR
+
+  messages:
+    upload_success: "Planilha carregada com sucesso."
+    upload_error: "Erro ao carregar a planilha."
+    missing_columns: "A planilha não possui todas as colunas necessárias."
+
+improvements_required:
+  - reorganizar layout da tela
+  - adicionar espaçamento entre seções
+  - melhorar hierarquia visual
+  - adicionar preview da planilha
+  - melhorar títulos e descrições
